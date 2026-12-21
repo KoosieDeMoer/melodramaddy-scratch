@@ -269,6 +269,23 @@
   .gallery_image {
     width: 100%;
   }
+
+  /* Video dialog: fit the phone screen; keep the iframe inside the dialog */
+  #displayFrameHolder {
+    inset: 0;
+    margin: auto;
+    width: 94vw;
+    height: fit-content;
+    max-height: 90vh;
+  }
+
+  #displayFrame {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    max-height: 80vh;
+  }
 }
 </style>
 
