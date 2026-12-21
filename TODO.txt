@@ -1,13 +1,21 @@
-insta embed properly
-vemio embed properly
-dialog has caused to iFRame to overflow on the right
+- some folders that are clickable to filter my work by Creative vs Commercial vs All. Once clicked, the other work goes null.
+- some information about the HODs and Prod Co appear next to the video once clicked. ie Director, DOP, Art, Styling, Prod Co, Country/s it was shot in etc
+- some different display when viewed on mobile, as currently it's a little tricky to navigate. Maybe even a pop up thing that recommends turning the phone 90 degrees to view. 
+
+
 
 
 Done
+cute shoes link fixed
+remove wrap email address in js
+
 modal dialog
 insta and email link
 insta temp display
 wrap email address in js
+insta embed properly
+vemio embed properly
+dialog has caused to iFRame to overflow on the right
 
 
 
