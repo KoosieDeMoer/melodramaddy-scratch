@@ -239,6 +239,32 @@
   color: #ff4a4a; /* Subtle color shift when hovering over the cross */
 }
 
+/* MOBILE: gallery as a scrollable two-column grid instead of fixed positions */
+@media (max-width: 600px) {
+  .video-background-holder {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #content > .d-flex {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 0.75rem;
+    height: auto !important;
+    padding: 4.5rem 1rem 2rem;
+    align-items: start;
+  }
+
+  .draggable-project {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .gallery_image {
+    width: 100%;
+  }
+}
 </style>
 
 
