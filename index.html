@@ -522,6 +522,14 @@
 
     console.log(`Constructed URL: ${url}`);
 
+    // Phones: Instagram embeds are fixed-size cards that don't fill the frame,
+    // and their play button doesn't respond inside the rotated frame, so open the post directly.
+    const isPhone = window.matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)').matches;
+    if (type === 'i' && isPhone) {
+      window.open(`https://www.instagram.com/p/${videoId}/`, '_blank');
+      return;
+    }
+
     if (type === 'yt') {
       window.open(url, '_blank');
       return;
