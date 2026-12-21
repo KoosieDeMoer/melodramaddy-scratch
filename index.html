@@ -156,9 +156,14 @@
     .draggable-project {
       user-select: none;
       -webkit-user-select: none;
-      touch-action: none;
-      /* Prevents mobile scrolling from interfering */
       cursor: move;
+    }
+
+    /* Only mouse/pen get drag handling; on touch screens swiping must scroll the page */
+    @media (hover: hover) and (pointer: fine) {
+      .draggable-project {
+        touch-action: none;
+      }
     }
 
     .draggable-project img {
@@ -387,6 +392,13 @@
 
       activeItem.style.left = `${initialLeft + deltaX}px`;
       activeItem.style.top = `${initialTop + deltaY}px`;
+    });
+
+    // If the browser takes over the gesture (e.g. a touch scroll), drop the drag state
+    item.addEventListener('pointercancel', () => {
+      if (activeItem !== item) return;
+      activeItem.style.zIndex = "";
+      activeItem = null;
     });
 
     item.addEventListener('pointerup', (e) => {
