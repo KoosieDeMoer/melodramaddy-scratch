@@ -270,6 +270,15 @@
     width: 100%;
   }
 
+  /* Captions stay inside their tile instead of spilling into neighbours */
+  .gallery_image_caption {
+    margin-left: 0;
+    margin-right: 0;
+    font-size: 0.75rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
   /* Video dialog: fit the phone screen; keep the iframe inside the dialog */
   #displayFrameHolder {
     inset: 0;
