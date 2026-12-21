@@ -298,6 +298,51 @@
     max-height: 80vh;
   }
 }
+
+/* PHONE FULL SCREEN: the video dialog fills the screen (phones and small landscape screens) */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  #displayFrameHolder.phone-full {
+    inset: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    background: #000;
+  }
+
+  #displayFrameHolder.phone-full #displayFrame {
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  #displayFrameHolder.phone-full .modal-close-cross {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* Portrait phones: turn the full-screen video to landscape. Close button moves to the visual top-right. */
+@media (max-width: 600px) and (orientation: portrait) {
+  #displayFrameHolder.phone-full {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  #displayFrameHolder.phone-full .modal-close-cross {
+    top: 8px;
+    left: 8px;
+    right: auto;
+  }
+}
 </style>
 
 
@@ -485,6 +530,7 @@
       let displayFrame = document.getElementById("displayFrame");
       displayFrame.setAttribute("src", url);
       displayFrame.style.display = "block";
+      displayFrameHolder.classList.add("phone-full");
       displayFrameHolder.showModal();
     }
 
@@ -496,6 +542,7 @@
     let displayFrame = document.getElementById("displayFrame");
     displayFrame.setAttribute("src", "");
     displayFrame.style.display = "none";
+    displayFrameHolder.classList.remove("phone-full");
     displayFrameHolder.close();
 
   }
