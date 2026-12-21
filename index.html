@@ -496,7 +496,15 @@
     });
   });
 
+  let lastPresentTime = 0;
+
   function framePresent(type, videoId) {
+    // A tap fires both the pointer handler's button.click() and the native click,
+    // so ignore a second call that arrives straight after the first.
+    const now = Date.now();
+    if (now - lastPresentTime < 700) return;
+    lastPresentTime = now;
+
     console.log(`Presenting frame for type: ${type}, videoId: ${videoId}`);
     var url;
 
@@ -522,11 +530,17 @@
 
     console.log(`Constructed URL: ${url}`);
 
-    // Phones: Instagram embeds are fixed-size cards that don't fill the frame,
-    // and their play button doesn't respond inside the rotated frame, so open the post directly.
+    // Phones: open external videos on their own site in a new tab, as YouTube already does
+    // (embeds don't fill the frame well on phones and their controls can stop responding).
     const isPhone = window.matchMedia('(max-width: 600px), (max-height: 500px) and (pointer: coarse)').matches;
-    if (type === 'i' && isPhone) {
-      window.open(`https://www.instagram.com/p/${videoId}/`, '_blank');
+    const newTabUrls = {
+      ye: `https://www.youtube.com/watch?v=${videoId}`,
+      i: `https://www.instagram.com/p/${videoId}/`,
+      v: `https://vimeo.com/${videoId}`,
+      u: videoId
+    };
+    if (isPhone && newTabUrls[type]) {
+      window.open(newTabUrls[type], '_blank');
       return;
     }
 
