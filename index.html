@@ -32,7 +32,8 @@
     .video-background-holder {
       position: relative;
       background-color: black;
-      height: calc(100vh);
+      height: 100vh;
+      height: 100svh; /* stable height on phones whose browser bar shows/hides */
       min-height: 25rem;
       width: 100%;
       overflow: hidden;
@@ -249,6 +250,7 @@
   .video-background-holder {
     height: auto;
     min-height: 100vh;
+    min-height: 100svh;
   }
 
   #content > .d-flex {
