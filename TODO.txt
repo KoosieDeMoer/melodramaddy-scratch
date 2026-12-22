@@ -1,13 +1,24 @@
+https://github.com/KoosieDeMoer/melodramaddy-scratch
+https://koosiedemoer.github.io/melodramaddy-scratch/
+
+
+
 - some folders that are clickable to filter my work by Creative vs Commercial vs All. Once clicked, the other work goes null.
 - some information about the HODs and Prod Co appear next to the video once clicked. ie Director, DOP, Art, Styling, Prod Co, Country/s it was shot in etc
-- some different display when viewed on mobile, as currently it's a little tricky to navigate. Maybe even a pop up thing that recommends turning the phone 90 degrees to view. 
 
 
 
 
 Done
+fixed mild high ovrrlap with sticky fingers
+
+
+
 cute shoes link fixed
 remove wrap email address in js
+better behaviour on mobile
+added mild high link
+
 
 modal dialog
 insta and email link
